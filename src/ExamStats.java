@@ -31,7 +31,8 @@ public class ExamStats {
         List<Result> results = Files.readAllLines(file, StandardCharsets.UTF_8).stream()
                 .skip(1).filter(l -> !l.isBlank()).map(ExamStats::parse).toList();
         byLanguage(results).forEach((language, s) -> System.out.printf(
-                "%s: %d υποψήφιοι, μέσος όρος %.1f%n", language, s.getCount(), s.getAverage()));
+                "%s: %d %s, μέσος όρος %.1f%n", language, s.getCount(),
+                s.getCount() == 1 ? "υποψήφιος" : "υποψήφιοι", s.getAverage()));
         System.out.printf("Ποσοστό επιτυχίας: %.1f%%%n", passRate(results));
     }
 }
